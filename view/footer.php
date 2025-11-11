@@ -1,3 +1,3 @@
 <footer>
-    <p>&copy; 2025 Library System</p>
+    <p>&copy; <?= date('Y') ?> Sistem Investasi</p>
 </footer>

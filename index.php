@@ -1,46 +1,56 @@
 <?php
-require_once 'class/Book.php';
-require_once 'class/Member.php';
-require_once 'class/Loan.php';
+require_once __DIR__ . '/class/Investor.php';
+require_once __DIR__ . '/class/Asset.php';
+require_once __DIR__ . '/class/Portfolio.php';
 
-$book = new Book();
-$member = new Member();
-$loan = new Loan();
-
-if (isset($_POST['borrow'])) {
-    $loan->borrowBook($_POST['book_id'], $_POST['member_id']);
-}
-if (isset($_GET['return'])) {
-    $loan->returnBook($_GET['return']);
-}
+$investorModel = new Investor();
+$assetModel = new Asset();
+$portfolioModel = new Portfolio();
 ?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Library System</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <title>Sistem Pengelolaan Investasi</title>
+    <nav class="nav">
+        <a href="index.php">Dashboard</a>
+        <a href="index.php?page=investors">Investors</a>
+        <a href="index.php?page=assets">Assets</a>
+        <a href="index.php?page=portfolios">Portfolios</a>
+    </nav>
 </head>
+
 <body>
     <?php include 'view/header.php'; ?>
-    <main>
-        <h2>Welcome to Library System</h2>
-        <nav>
-            <a href="?page=books">Books</a> |
-            <a href="?page=members">Members</a> |
-            <a href="?page=loans">Loans</a>
-        </nav>
 
-        <?php
-        if (isset($_GET['page'])) {
-            $page = $_GET['page'];
-            if ($page == 'books') include 'view/books.php';
-            elseif ($page == 'members') include 'view/members.php';
-            elseif ($page == 'loans') include 'view/loans.php';
-        }
-        ?>
+    <main class="container">
+        <section class="content">
+            <?php
+            $page = $_GET['page'] ?? null;
+            if ($page === 'investors') {
+                include 'view/investors.php';
+            } elseif ($page === 'assets') {
+                include 'view/assets.php';
+            } elseif ($page === 'portfolios') {
+                include 'view/portfolios.php';
+            } else {
+                // Dashboard summary
+                $invCount = count($investorModel->readAll());
+                $assetCount = count($assetModel->readAll());
+                $txCount = count($portfolioModel->readAll());
+                ?>
+                <h2>Dashboard</h2>
+                <div class="cards">
+                    <div class="card"><h3>Investors</h3><p><?= $invCount ?></p></div>
+                    <div class="card"><h3>Assets</h3><p><?= $assetCount ?></p></div>
+                    <div class="card"><h3>Transactions</h3><p><?= $txCount ?></p></div>
+                </div>
+                <?php
+            }
+            ?>
+        </section>
     </main>
+
     <?php include 'view/footer.php'; ?>
 </body>
 </html>

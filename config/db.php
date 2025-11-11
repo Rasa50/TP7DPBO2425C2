@@ -1,17 +1,18 @@
 <?php
 class Database {
     private $host = "localhost";
+    private $db_name = "investasi_db";
     private $username = "root";
     private $password = "";
-    private $dbname = "db_library";
     public $conn;
 
     public function __construct() {
+        $this->conn = null;
         try {
-            $this->conn = new PDO("mysql:host=$this->host;dbname=$this->dbname", $this->username, $this->password);
+            $this->conn = new PDO("mysql:host={$this->host};dbname={$this->db_name};charset=utf8", $this->username, $this->password);
             $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        } catch (PDOException $e) {
-            echo "Connection failed: " . $e->getMessage();
+        } catch(PDOException $e) {
+            die("Koneksi gagal: " . $e->getMessage());
         }
     }
 }
